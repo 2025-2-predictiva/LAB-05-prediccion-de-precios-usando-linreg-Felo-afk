@@ -9,7 +9,7 @@ import pickle
 import pandas as pd  # type: ignore
 
 # ------------------------------------------------------------------------------
-MODEL_FILENAME = "files/models/model.pkl.gz"
+MODEL_FILENAME = "./files/models/model.pkl.gz"
 MODEL_COMPONENTS = [
     "OneHotEncoder",
     "SelectKBest",
@@ -61,16 +61,16 @@ def _test_components(model):
 
 def _load_grading_data():
     """Load grading data"""
-    with open("files/grading/x_train.pkl", "rb") as file:
+    with open("./files/grading/x_train.pkl", "rb") as file:
         x_train = pickle.load(file)
 
-    with open("files/grading/y_train.pkl", "rb") as file:
+    with open("./files/grading/y_train.pkl", "rb") as file:
         y_train = pickle.load(file)
 
-    with open("files/grading/x_test.pkl", "rb") as file:
+    with open("./files/grading/x_test.pkl", "rb") as file:
         x_test = pickle.load(file)
 
-    with open("files/grading/y_test.pkl", "rb") as file:
+    with open("./files/grading/y_test.pkl", "rb") as file:
         y_test = pickle.load(file)
 
     return x_train, y_train, x_test, y_test
@@ -83,9 +83,9 @@ def _test_scores(model, x_train, y_train, x_test, y_test):
 
 
 def _load_metrics():
-    assert os.path.exists("files/output/metrics.json")
+    assert os.path.exists("./files/output/metrics.json")
     metrics = []
-    with open("files/output/metrics.json", "r", encoding="utf-8") as file:
+    with open("./files/output/metrics.json", "r", encoding="utf-8") as file:
         for line in file:
             metrics.append(json.loads(line))
     return metrics
